@@ -1,0 +1,88 @@
+<div class="min-h-screen bg-gray-100 flex flex-col">
+  <!-- Header -->
+  <header class="bg-white shadow-sm p-4 flex items-center sticky top-0 z-10">
+    <a routerLink="/app/dashboard" class="text-gray-600 hover:text-gray-800">
+      <i class="fas fa-arrow-left text-xl"></i>
+    </a>
+    <h1 class="text-xl font-bold text-gray-800 ml-4">নতুন সেল</h1>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 pb-24">
+    <!-- Product Search -->
+    <div class="mb-4">
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+          <i class="fas fa-search text-gray-400"></i>
+        </span>
+        <input #productSearchInput type="text" placeholder="প্রোডাক্ট খুঁজুন..." class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+      </div>
+    </div>
+    
+    <!-- Quick Add Products -->
+    <div class="mb-6">
+      <h2 class="text-sm font-semibold text-gray-600 mb-2">কুইক অ্যাড</h2>
+      <div class="flex flex-wrap gap-2">
+        @for(product of quickAddProducts(); track product.id) {
+          <button (click)="addToCart(product)" class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-gray-50">
+            {{ product.name }} <span class="text-xs text-gray-500 ml-1">({{ product.stock }})</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="bg-white rounded-lg shadow">
+      @if (cart().length === 0) {
+        <div class="text-center p-8 text-gray-500">
+          <i class="fas fa-shopping-cart text-4xl mb-2"></i>
+          <p>কার্ট খালি</p>
+        </div>
+      } @else {
+        <ul class="divide-y divide-gray-200">
+          @for (item of cart(); track item.id) {
+            <li class="p-4 flex items-center justify-between">
+              <div>
+                <p class="font-semibold text-gray-800">{{ item.name }}</p>
+                <p class="text-sm text-gray-500">৳ {{ item.price }}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button (click)="decrementQuantity(item.id)" class="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100">-</button>
+                <span class="font-semibold w-8 text-center">{{ item.quantity }}</span>
+                <button (click)="incrementQuantity(item.id)" class="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100">+</button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </main>
+  
+  <!-- Sticky Footer -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-top">
+    <div class="flex justify-between items-center">
+      <div>
+        <span class="text-gray-500">মোট</span>
+        <p class="text-2xl font-bold text-gray-800">৳ {{ cartTotal() }}</p>
+      </div>
+      <button (click)="openCheckout()" [disabled]="cart().length === 0" class="bg-green-500 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-green-600 disabled:bg-gray-400 disabled:cursor-not-allowed">
+        চেকআউট
+      </button>
+    </div>
+  </footer>
+</div>
+
+<!-- Checkout Sheet Overlay -->
+@if (showCheckout()) {
+  <div class="fixed inset-0 bg-black bg-opacity-50 z-40" (click)="closeCheckout()"></div>
+  <app-checkout-sheet 
+    [totalAmount]="cartTotal()" 
+    (close)="closeCheckout()" 
+    (checkout)="handleCheckout($event)">
+  </app-checkout-sheet>
+}
+<style>
+  .shadow-top {
+    box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1), 0 -2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+</style>

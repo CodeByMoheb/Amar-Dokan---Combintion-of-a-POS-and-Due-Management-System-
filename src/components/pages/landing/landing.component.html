@@ -1,0 +1,102 @@
+<div class="min-h-screen bg-white text-gray-800">
+  <!-- Header -->
+  <header class="container mx-auto px-6 py-4 flex justify-between items-center relative">
+    <h1 class="text-2xl font-bold text-green-600">Amar Dokan</h1>
+    <!-- Desktop Menu -->
+    <nav class="hidden md:flex items-center space-x-6">
+      <a href="#features" class="text-gray-600 hover:text-green-600">ফিচার</a>
+      <a href="#how-it-works" class="text-gray-600 hover:text-green-600">কিভাবে কাজ করে</a>
+      <a routerLink="/auth/login" class="bg-green-500 text-white px-5 py-2 rounded-md hover:bg-green-600 transition-colors">লগইন</a>
+    </nav>
+    <!-- Mobile Menu Button -->
+    <button (click)="toggleMobileMenu()" class="md:hidden text-gray-600 z-50">
+      @if (isMobileMenuOpen()) {
+        <i class="fas fa-times text-2xl"></i>
+      } @else {
+        <i class="fas fa-bars text-2xl"></i>
+      }
+    </button>
+    <!-- Mobile Menu -->
+    @if(isMobileMenuOpen()) {
+        <div class="absolute top-full left-0 w-full bg-white shadow-lg md:hidden z-40 animate-fade-in-down">
+            <nav class="flex flex-col p-4 space-y-2">
+                <a (click)="closeMobileMenu()" href="#features" class="text-gray-600 hover:bg-gray-100 p-2 rounded">ফিচার</a>
+                <a (click)="closeMobileMenu()" href="#how-it-works" class="text-gray-600 hover:bg-gray-100 p-2 rounded">কিভাবে কাজ করে</a>
+                <a (click)="closeMobileMenu()" routerLink="/auth/login" class="bg-green-500 text-white text-center px-5 py-2 rounded-md hover:bg-green-600 transition-colors mt-2">লগইন</a>
+            </nav>
+        </div>
+    }
+  </header>
+
+  <!-- Hero Section -->
+  <main class="container mx-auto px-6 pt-16 pb-24 flex flex-col md:flex-row items-center">
+    <div class="md:w-1/2 md:text-left text-center">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">ব্যবসার হিসাব এখন<br>হাতের মুঠোয়</h2>
+      <p class="text-lg text-gray-600 mb-8">দোকানের বেচা-কেনা, বাকি এবং স্টকের হিসাব রাখতে ডাউনলোড করুন আমার দোকান অ্যাপ।</p>
+      <a routerLink="/auth/register" class="bg-green-500 text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-green-600 transition-transform transform hover:scale-105 inline-block">শুরু করুন</a>
+    </div>
+    <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center">
+      <img src="https://www.tallykhata.com/assets/tallykhata_hero_b.png" alt="Amar Dokan App Screenshot" class="max-w-xs md:max-w-sm lg:max-w-md">
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section id="features" class="bg-gray-50 py-20">
+    <div class="container mx-auto px-6">
+      <h3 class="text-3xl font-bold text-center mb-12">আমার দোকান অ্যাপের সুবিধা</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="text-center p-6">
+          <div class="flex items-center justify-center h-20 w-20 rounded-full bg-green-100 text-green-500 mx-auto mb-4">
+            <i class="fas fa-cash-register text-4xl"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-2">সহজ বেচা-কেনা</h4>
+          <p class="text-gray-600">ক্যাশ ও বাকিতে বেচা-কেনার হিসাব সহজেই যোগ করুন।</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="flex items-center justify-center h-20 w-20 rounded-full bg-green-100 text-green-500 mx-auto mb-4">
+            <i class="fas fa-book text-4xl"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-2">বাকির হিসাব</h4>
+          <p class="text-gray-600">কাস্টমারের বাকির তালিকা দেখুন এবং মেসেজ পাঠিয়ে বাকি আদায় করুন।</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="flex items-center justify-center h-20 w-20 rounded-full bg-green-100 text-green-500 mx-auto mb-4">
+            <i class="fas fa-boxes text-4xl"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-2">স্টক ম্যানেজমেন্ট</h4>
+          <p class="text-gray-600">আপনার দোকানের পণ্যের স্টক ট্র্যাক করুন সহজেই।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="py-20">
+    <div class="container mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-12">কিভাবে কাজ করে?</h3>
+      <img src="https://www.tallykhata.com/assets/steps-bn.png" alt="How it works steps" class="mx-auto max-w-full h-auto">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-10">
+    <div class="container mx-auto px-6 text-center">
+      <p>&copy; 2024 Amar Dokan. সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+</div>
+<style>
+  @keyframes fade-in-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in-down {
+    animation: fade-in-down 0.2s ease-out forwards;
+  }
+</style>

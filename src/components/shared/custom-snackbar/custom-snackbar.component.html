@@ -1,0 +1,22 @@
+
+<div
+  class="fixed bottom-5 left-1/2 -translate-x-1/2 px-6 py-3 rounded-lg text-white font-semibold shadow-lg text-center animate-fade-in-up"
+  [class.bg-green-500]="type() === 'success'"
+  [class.bg-red-500]="type() === 'error'">
+  {{ message() }}
+</div>
+<style>
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 20px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 0.3s ease-out forwards;
+  }
+</style>

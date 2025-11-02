@@ -1,0 +1,46 @@
+
+<div class="container mx-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-semibold text-gray-800">Manage Businesses</h2>
+    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+      Add New Business
+    </button>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full leading-normal">
+        <thead>
+          <tr class="border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+            <th class="px-5 py-3">Business Name</th>
+            <th class="px-5 py-3">Owner Email</th>
+            <th class="px-5 py-3">Status</th>
+            <th class="px-5 py-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tenant of tenants(); track tenant.ownerEmail) {
+            <tr class="border-b border-gray-200 hover:bg-gray-50">
+              <td class="px-5 py-5 text-sm">
+                <p class="text-gray-900 whitespace-no-wrap">{{ tenant.name }}</p>
+              </td>
+              <td class="px-5 py-5 text-sm">
+                <p class="text-gray-900 whitespace-no-wrap">{{ tenant.ownerEmail }}</p>
+              </td>
+              <td class="px-5 py-5 text-sm">
+                <span class="relative inline-block px-3 py-1 font-semibold leading-tight" [class.text-green-900]="tenant.status === 'Active'" [class.text-red-900]="tenant.status === 'Inactive'">
+                  <span aria-hidden="true" class="absolute inset-0 opacity-50 rounded-full" [class.bg-green-200]="tenant.status === 'Active'" [class.bg-red-200]="tenant.status === 'Inactive'"></span>
+                  <span class="relative">{{ tenant.status }}</span>
+                </span>
+              </td>
+              <td class="px-5 py-5 text-sm">
+                <button class="text-indigo-600 hover:text-indigo-900 mr-4">Edit</button>
+                <button class="text-red-600 hover:text-red-900">Deactivate</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

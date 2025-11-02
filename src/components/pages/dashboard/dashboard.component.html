@@ -1,0 +1,54 @@
+<div class="p-4">
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">আমার দোকান</h1>
+    <p class="text-gray-500">আপনার ব্যবসার সারসংক্ষেপ</p>
+  </header>
+
+  <!-- Key Numbers Grid -->
+  <mat-grid-list cols="2" rowHeight="100px" gutterSize="16px">
+    <mat-grid-tile>
+      <mat-card class="w-full h-full flex flex-col justify-center items-center">
+        <h3 class="text-sm font-medium text-gray-500">আজকের সেল</h3>
+        <p class="text-2xl font-bold text-gray-800 mt-1">৳ {{ stats().todaysSales.toLocaleString('bn-BD') }}</p>
+      </mat-card>
+    </mat-grid-tile>
+    <mat-grid-tile>
+      <mat-card class="total-baki-card w-full h-full flex flex-col justify-center items-center">
+        <h3 class="text-sm font-medium">মোট বাকি</h3>
+        <p class="text-2xl mt-1">৳ {{ stats().totalBaki.toLocaleString('bn-BD') }}</p>
+      </mat-card>
+    </mat-grid-tile>
+    <mat-grid-tile>
+      <mat-card class="w-full h-full flex flex-col justify-center items-center">
+        <h3 class="text-sm font-medium text-gray-500">ক্যাশ টাকা</h3>
+        <p class="text-2xl font-bold text-gray-800 mt-1">৳ {{ stats().cashInHand.toLocaleString('bn-BD') }}</p>
+      </mat-card>
+    </mat-grid-tile>
+    <mat-grid-tile>
+      <mat-card class="w-full h-full flex flex-col justify-center items-center">
+        <h3 class="text-sm font-medium text-gray-500">স্টক এলার্ট</h3>
+        <p class="text-2xl font-bold text-yellow-500 mt-1">{{ stats().stockAlerts.toLocaleString('bn-BD') }}</p>
+      </mat-card>
+    </mat-grid-tile>
+  </mat-grid-list>
+
+  <!-- Main Menu List -->
+  <mat-list class="mt-6 bg-white rounded-lg shadow">
+    <a mat-list-item routerLink="/app/customers">
+      <mat-icon matListItemIcon>people</mat-icon>
+      <span matListItemTitle>কাস্টমার লিস্ট</span>
+    </a>
+    <a mat-list-item routerLink="/app/collection">
+      <mat-icon matListItemIcon>payment</mat-icon>
+      <span matListItemTitle>বাকি কালেকশন</span>
+    </a>
+    <a mat-list-item routerLink="/app/products">
+      <mat-icon matListItemIcon>inventory_2</mat-icon>
+      <span matListItemTitle>প্রোডাক্ট লিস্ট</span>
+    </a>
+    <a mat-list-item routerLink="/app/reports">
+      <mat-icon matListItemIcon>assessment</mat-icon>
+      <span matListItemTitle>রিপোর্ট</span>
+    </a>
+  </mat-list>
+</div>
